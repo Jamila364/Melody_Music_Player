@@ -1,13 +1,6 @@
 MELODY — MUSIC PLAYER
 =====================
 
-HOW TO RUN
-1. Extract the ZIP file.
-2. Open the Melody_Music_Player folder in Visual Studio Code.
-3. Open index.html with the VS Code Live Server extension.
-   (You can also open index.html directly in a modern browser.)
-4. Click "Add your music" and choose audio files from your device.
-
 FEATURES
 - Responsive, aesthetic dark-purple music player interface
 - Add multiple local audio files; drag and drop supported

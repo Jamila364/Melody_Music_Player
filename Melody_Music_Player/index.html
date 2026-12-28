@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11121c">
+  <title>Melody — Your personal music space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><i class="fa-solid fa-wave-square"></i></span><span>melody<span class="brand-dot">.</span></span></a>
+      <div class="side-label">MENU</div>
+      <button class="nav-item active" data-view="all"><i class="fa-solid fa-house"></i> Discover</button>
+      <button class="nav-item" data-view="favorites"><i class="fa-regular fa-heart"></i> Liked songs</button>
+      <button class="nav-item" data-view="recent"><i class="fa-solid fa-clock-rotate-left"></i> Recently added</button>
+      <div class="side-label playlist-label">YOUR LIBRARY</div>
+      <div class="library-note"><i class="fa-solid fa-music"></i><span>Your music, your mood.<small>Add audio files to build your library.</small></span></div>
+      <div class="sidebar-bottom"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span>Made for your moments</span></div>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div class="greeting"><span class="eyebrow">YOUR PERSONAL MUSIC SPACE</span><h1>Find your <em>rhythm.</em></h1></div>
+        <label class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search songs or artists..." autocomplete="off"><kbd>/</kbd></label>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy"><span class="pill"><span class="live-dot"></span> A LITTLE MUSIC, A LOT OF MAGIC</span>
+          <h2>Let the music<br>take you <span>somewhere.</span></h2>
+          <p>All your favourite sounds, gathered in one beautiful place.</p>
+          <button class="primary-btn" id="heroAdd"><i class="fa-solid fa-plus"></i> Add your music</button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-disc"><div class="disc-center"><i class="fa-solid fa-music"></i></div></div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="art-caption">SOUND ON / WORLD OFF</span></div>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading"><div><span class="eyebrow">THE COLLECTION</span><h2 id="sectionTitle">Your playlist</h2></div><span class="track-count" id="trackCount">0 tracks</span></div>
+        <div class="filter-row"><div class="chips" id="categoryFilters">
+          <button class="chip active" data-category="all">All music</button><button class="chip" data-category="pop">Pop</button><button class="chip" data-category="rock">Rock</button><button class="chip" data-category="classical">Classical</button><button class="chip" data-category="other">Other</button>
+        </div><label class="sort-wrap"><i class="fa-solid fa-arrow-down-wide-short"></i><select id="sortSelect" aria-label="Sort songs"><option value="added">Recently added</option><option value="az">Name A–Z</option><option value="artist">Artist</option></select></label></div>
+        <div class="track-table"><div class="table-head"><span>#</span><span>TITLE</span><span>GENRE</span><span><i class="fa-regular fa-clock"></i></span><span></span></div><div id="trackList" class="track-list"><div class="empty-state" id="emptyState"><div class="empty-icon"><i class="fa-solid fa-headphones"></i></div><h3>Your playlist is waiting</h3><p>Add audio files from your device to get started.</p><button class="text-btn" id="emptyAdd"><i class="fa-solid fa-plus"></i> Choose music</button></div></div></div>
+        <div class="drop-zone" id="dropZone"><i class="fa-solid fa-cloud-arrow-up"></i><span>Have music files? <button id="dropAdd">Add them here</button> or drag & drop</span><small>MP3, WAV, M4A, OGG and other browser-supported audio</small></div>
+      </section>
+    </section>
+
+    <aside class="now-playing-panel">
+      <div class="panel-top"><span class="eyebrow">NOW PLAYING</span><button class="icon-btn" id="clearQueue" title="Clear playlist"><i class="fa-solid fa-ellipsis"></i></button></div>
+      <div class="album-wrap"><div class="album-art" id="albumArt"><div class="album-glow"></div><i class="fa-solid fa-music"></i><span class="album-ring"></span></div></div>
+      <div class="now-meta"><div><h2 id="nowTitle">Nothing playing yet</h2><p id="nowArtist">Choose a song from your library</p></div><button class="like-btn" id="nowLike" title="Like song" aria-label="Like song"><i class="fa-regular fa-heart"></i></button></div>
+      <div class="player-progress"><input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek through song"><div class="time-row"><span id="elapsed">0:00</span><span id="totalTime">0:00</span></div></div>
+      <div class="transport"><button class="control-btn" id="shuffleBtn" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button><button class="control-btn" id="prevBtn" title="Previous"><i class="fa-solid fa-backward-step"></i></button><button class="main-play" id="playBtn" title="Play"><i class="fa-solid fa-play"></i></button><button class="control-btn" id="nextBtn" title="Next"><i class="fa-solid fa-forward-step"></i></button><button class="control-btn" id="repeatBtn" title="Repeat off"><i class="fa-solid fa-repeat"></i></button></div>
+      <div class="volume-row"><i class="fa-solid fa-volume-low"></i><input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.75" aria-label="Volume"><i class="fa-solid fa-volume-high"></i><span id="volumeValue">75%</span></div>
+      <div class="queue-card"><div class="queue-heading"><span>UP NEXT</span><span id="queueCount">0 songs</span></div><div id="upNext" class="up-next"><span class="queue-empty">Your next songs will appear here.</span></div></div>
+      <div class="panel-footer"><span class="mini-wave"><i></i><i></i><i></i><i></i></span> YOUR SOUND, YOUR SPACE</div>
+    </aside>
+  </main>
+
+  <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
